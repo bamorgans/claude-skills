@@ -53,7 +53,7 @@ _rn_android_find_device() {
 _rn_android_start_emulator() {
   local avd_name="${1:?avd_name required}"
   command -v emulator &>/dev/null || rn_die "emulator not found in PATH. Ensure Android SDK emulator is installed."
-  rn_bold "🚀  Starting emulator: $avd_name…"
+  rn_bold "🚀  Starting emulator: ${avd_name}…"
   emulator -avd "$avd_name" -no-snapshot-load &>/dev/null &
   # Wait up to 60s for the device to come online
   local waited=0
@@ -205,7 +205,7 @@ rn_android_build_and_install() {
   [[ "$no_install" == "1" ]] && return 0
 
   # ── Install ───────────────────────────────────────────────────────────────
-  rn_bold "📲  Installing on $device…"
+  rn_bold "📲  Installing on ${device}…"
   adb -s "$device" install -r "$apk" 2>&1
   echo ""
   rn_green "✅  $app_name installed on $device."
